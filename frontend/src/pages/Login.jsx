@@ -38,9 +38,9 @@ export default function Login() {
           <label className="block w-full">
             <span className="label">Username</span>
             <div className="relative">
-              <UserRound size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#9ca3af]" />
+              <UserRound className="field-icon" aria-hidden />
               <input
-                className="field pl-11"
+                className="field field-with-icon"
                 autoComplete="username"
                 placeholder="Nirav Mandaviya"
                 value={username}
@@ -52,10 +52,10 @@ export default function Login() {
           <label className="block w-full">
             <span className="label">Password</span>
             <div className="relative">
-              <Lock size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#9ca3af]" />
+              <Lock className="field-icon" aria-hidden />
               <input
                 type="password"
-                className="field pl-11"
+                className="field field-with-icon"
                 autoComplete="current-password"
                 placeholder="Enter password"
                 value={password}

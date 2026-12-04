@@ -93,8 +93,8 @@ export default function App() {
       <nav className="bottom-nav no-print" aria-label="Main">
         {TABS.map((t) => (
           <button key={t.id} type="button" className={tabActive === t.id ? 'active' : ''} onClick={() => go(t.id)}>
-            <t.icon size={20} strokeWidth={tabActive === t.id ? 2.5 : 2} />
-            {t.label}
+            <t.icon size={20} strokeWidth={tabActive === t.id ? 2.5 : 2} aria-hidden />
+            <span>{t.label}</span>
           </button>
         ))}
       </nav>

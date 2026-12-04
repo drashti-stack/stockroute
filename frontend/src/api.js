@@ -29,8 +29,17 @@ async function req(path, options = {}) {
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
-  const res = await fetch(`${BASE}${path}`, { ...options, headers })
-  const data = await res.json().catch(() => ({}))
+  let res
+  try {
+    res = await fetch(`${BASE}${path}`, { ...options, headers })
+  } catch {
+    throw new Error('Cannot reach API. Deploy the Laravel backend and set VITE_API_URL on Vercel.')
+  }
+
+  const contentType = res.headers.get('content-type') || ''
+  const data = contentType.includes('application/json')
+    ? await res.json().catch(() => ({}))
+    : {}
 
   if (res.status === 401 && !path.includes('/login')) {
     clearAuth()
@@ -38,6 +47,9 @@ async function req(path, options = {}) {
   }
 
   if (!res.ok) {
+    if (res.status === 404 || res.status === 405 || !contentType.includes('application/json')) {
+      throw new Error('API is not available on this host. Set VITE_API_URL to your Laravel backend URL.')
+    }
     const msg = data.message || (data.errors ? Object.values(data.errors).flat()[0] : 'Something went wrong')
     throw new Error(msg)
   }

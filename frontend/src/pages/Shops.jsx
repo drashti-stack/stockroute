@@ -54,8 +54,8 @@ export default function Shops({ notify }) {
   return (
     <div className="stack-lg">
       <div className="relative w-full">
-        <Search size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#9ca3af]" />
-        <input className="field pl-11" placeholder="Search shop or area" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <Search className="field-icon" aria-hidden />
+        <input className="field field-with-icon" placeholder="Search shop or area" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       <button type="button" className="btn-primary" onClick={() => { setEdit(null); setForm(blank); setOpen(true) }}>
         <Plus size={18} /> Add Shop
