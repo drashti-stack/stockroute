@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://stockroute-api.loca.lt/api/:path*"
+      "destination": "https://mystockroute-api.loca.lt/api/:path*"
     },
     {
       "source": "/((?!api/).*)",
