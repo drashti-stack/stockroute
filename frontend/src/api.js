@@ -24,6 +24,9 @@ async function req(path, options = {}) {
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
+    // Skip free-tunnel browser interstitial pages (Pinggy / localtunnel)
+    'X-Pinggy-No-Screen': 'true',
+    'bypass-tunnel-reminder': 'true',
     ...(options.headers || {}),
   }
   const token = getToken()
@@ -46,7 +49,7 @@ async function req(path, options = {}) {
     window.dispatchEvent(new Event('stockroute:logout'))
   }
 
-  if (!res.ok) {
+  if (!res.ok || !contentType.includes('application/json')) {
     if (res.status === 404 || res.status === 405 || !contentType.includes('application/json')) {
       throw new Error('API is not available on this host. Set VITE_API_URL to your Laravel backend URL.')
     }
