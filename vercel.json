@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://mystockroute-api.loca.lt/api/:path*"
+      "destination": "https://acnfb-122-174-67-46.free.pinggy.net/api/:path*"
     },
     {
       "source": "/((?!api/).*)",
