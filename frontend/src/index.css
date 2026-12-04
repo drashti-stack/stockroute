@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Figtree", sans-serif;
+}
+
+html, body, #root { min-height: 100%; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: #f4f5f7;
+  color: #111827;
+  font-family: "Figtree", system-ui, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.font-display { font-family: "Manrope", "Figtree", sans-serif; }
+
+/* Full-width mobile shell */
+.app-shell {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #f4f5f7;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.page {
+  padding: 16px 16px 108px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  padding: 0 16px;
+  font-size: 16px; /* prevents iOS zoom */
+  font-weight: 600;
+  color: #111827;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+.field::placeholder { color: #9ca3af; font-weight: 500; }
+select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 44px;
+}
+textarea.field { height: auto; min-height: 96px; padding: 14px 16px; }
+
+.btn-primary, .btn-accent, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform .12s, opacity .12s, background .12s;
+}
+.btn-primary { background: #2563eb; color: #fff; box-shadow: 0 8px 20px -8px rgba(37,99,235,.55); }
+.btn-primary:active { transform: scale(.98); background: #1d4ed8; }
+.btn-accent { background: #111827; color: #fff; }
+.btn-accent:active { transform: scale(.98); background: #030712; }
+.btn-ghost { background: #fff; color: #111827; border: 1.5px solid #e5e7eb; }
+.btn-ghost:active { background: #f9fafb; }
+.btn-primary:disabled, .btn-accent:disabled { opacity: .55; }
+
+.card {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #eceff3;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  box-sizing: border-box;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.stack-lg { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-top: 1px solid #eceff3;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  z-index: 40;
+}
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  border: 0;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.bottom-nav button.active {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+@media (min-width: 481px) {
+  body { background: #e8eaef; }
+  .app-shell { min-height: 100vh; margin-top: 0; border-radius: 0; }
+}
+
+@media print {
+  .bottom-nav, .no-print { display: none !important; }
+  .page { padding: 0 !important; }
+  body, .app-shell { background: white; box-shadow: none; max-width: none; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
