@@ -1,4 +1,4 @@
-const API_ORIGIN = process.env.LARAVEL_API_ORIGIN || 'https://qlift-122-174-67-46.free.pinggy.net'
+const API_ORIGIN = process.env.LARAVEL_API_ORIGIN || 'https://vioan-122-174-67-46.free.pinggy.net'
 
 async function upstreamFetch(target, init, attempts = 2) {
   let lastErr
