@@ -1,0 +1,9 @@
+{
+  "name": "stockroute",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "dev:ui": "npm --prefix frontend run dev",
+    "dev:api": "php backend/artisan serve --host=127.0.0.1 --port=8000"
+  }
+}

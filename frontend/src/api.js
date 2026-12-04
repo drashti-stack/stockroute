@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
+const BASE = import.meta.env.VITE_API_URL || '/api'
 const TOKEN_KEY = 'stockroute_token'
 const USER_KEY = 'stockroute_user'
 

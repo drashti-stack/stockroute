@@ -1,0 +1,12 @@
+**/node_modules
+**/vendor
+**/.git
+**/dist
+backend/public/spa
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+**/.env
+**/.env.mysql.local
+frontend/dist
