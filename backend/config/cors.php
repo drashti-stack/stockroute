@@ -14,6 +14,6 @@ return [
     'allowed_origins_patterns' => ['#^https://.*\.vercel\.app$#', '#^https://.*#'],
     'allowed_headers' => ['*'],
     'exposed_headers' => [],
-    'max_age' => 0,
+    'max_age' => 86400,
     'supports_credentials' => false,
 ];

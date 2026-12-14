@@ -38,6 +38,8 @@ ENV APP_DEBUG=false
 # Let `artisan serve` handle several requests at once; with one worker the SPA's
 # parallel API calls queue behind each other and pages hang on "Loading…".
 ENV PHP_CLI_SERVER_WORKERS=4
+# Keep the connection to the remote Postgres open between requests
+ENV DB_PERSISTENT=true
 EXPOSE 8000
 
 # Run migrations, cache config/routes (env vars are read here at startup), then serve

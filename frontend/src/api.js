@@ -25,9 +25,6 @@ async function req(path, options = {}) {
   const headers = {
     'Content-Type': 'application/json',
     Accept: 'application/json',
-    // Skip free-tunnel browser interstitial pages (Pinggy / localtunnel)
-    'X-Pinggy-No-Screen': 'true',
-    'bypass-tunnel-reminder': 'true',
     ...(options.headers || {}),
   }
   const token = getToken()
