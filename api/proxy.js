@@ -1,4 +1,7 @@
-const API_ORIGIN = process.env.LARAVEL_API_ORIGIN || 'https://sxhqy-122-174-67-46.free.pinggy.net'
+// Public URL of the deployed Laravel backend (e.g. https://stockroute-api.onrender.com).
+// Set it in Vercel → Project → Settings → Environment Variables. Do not point it at a
+// temporary tunnel: free tunnels expire and the whole app breaks when they do.
+const API_ORIGIN = process.env.LARAVEL_API_ORIGIN || ''
 
 async function upstreamFetch(target, init, attempts = 2) {
   let lastErr
@@ -18,6 +21,11 @@ async function upstreamFetch(target, init, attempts = 2) {
 }
 
 export default async function handler(req, res) {
+  if (!API_ORIGIN) {
+    res.status(503).json({ message: 'Backend not configured: set LARAVEL_API_ORIGIN on Vercel to your Laravel API URL.' })
+    return
+  }
+
   const raw = typeof req.query.path === 'string' ? req.query.path : Array.isArray(req.query.path) ? req.query.path.join('/') : ''
   if (!raw) {
     res.status(400).json({ message: 'Missing path' })
@@ -50,6 +58,6 @@ export default async function handler(req, res) {
     const ct = upstream.headers.get('content-type') || 'application/json'
     res.status(upstream.status).setHeader('Content-Type', ct).send(text)
   } catch (err) {
-    res.status(502).json({ message: 'Upstream API unreachable', error: String(err?.message || err) })
+    res.status(502).json({ message: `Laravel API at ${API_ORIGIN} is unreachable`, error: String(err?.message || err) })
   }
 }
