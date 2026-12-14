@@ -4,15 +4,14 @@ import { Package, Store, Banknote, Smartphone, Warehouse } from 'lucide-react'
 import { PageLoader } from '../components/ui'
 
 export default function Dashboard({ go }) {
-  const [d, setD] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [d, setD] = useState(() => api.peek('/dashboard') ?? null)
+  const [loading, setLoading] = useState(() => !api.peek('/dashboard'))
   const [err, setErr] = useState('')
 
   useEffect(() => {
-    setLoading(true)
     api.get('/dashboard')
-      .then(setD)
-      .catch((e) => setErr(e.message))
+      .then((data) => { setD(data); setErr('') })
+      .catch((e) => { if (!api.peek('/dashboard')) setErr(e.message) })
       .finally(() => setLoading(false))
   }, [])
 

@@ -16,8 +16,8 @@ const EMOJIS = ['🥤', '🍊', '🧃', '🥛', '🍹', '🧋', '🍋', '🍎', 
 
 export default function Fleet({ notify }) {
   const [tab, setTab] = useState(TABS[0])
-  const [list, setList] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [list, setList] = useState(() => api.peek(TABS[0].url) ?? [])
+  const [loading, setLoading] = useState(() => !api.peek(TABS[0].url))
   const [open, setOpen] = useState(false)
   const [edit, setEdit] = useState(null)
   const [form, setForm] = useState(tab.blank)
@@ -26,7 +26,9 @@ export default function Fleet({ notify }) {
   const [deleting, setDeleting] = useState(false)
 
   const load = async () => {
-    setLoading(true)
+    const cached = api.peek(tab.url)
+    if (cached) setList(cached)
+    else { setList([]); setLoading(true) }
     try {
       setList(await api.get(tab.url))
     } catch (e) {

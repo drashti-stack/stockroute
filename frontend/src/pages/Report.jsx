@@ -5,13 +5,15 @@ import { ClipboardList } from 'lucide-react'
 
 export default function Report({ notify }) {
   const [date, setDate] = useState(todayStr())
-  const [r, setR] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [r, setR] = useState(() => api.peek(`/reports/daily?date=${todayStr()}`) ?? null)
+  const [loading, setLoading] = useState(() => !r)
 
   useEffect(() => {
-    setLoading(true)
-    setR(null)
-    api.get(`/reports/daily?date=${date}`)
+    const url = `/reports/daily?date=${date}`
+    const cached = api.peek(url)
+    setR(cached ?? null)
+    setLoading(!cached)
+    api.get(url)
       .then(setR)
       .catch((e) => notify(e.message, 'error'))
       .finally(() => setLoading(false))

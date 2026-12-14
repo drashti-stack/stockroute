@@ -14,7 +14,8 @@ FROM php:8.4-cli-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip libpq-dev libzip-dev \
- && docker-php-ext-install pdo_pgsql pcntl zip \
+ && docker-php-ext-install pdo_pgsql pcntl zip opcache \
+ && echo 'opcache.enable_cli=1' > /usr/local/etc/php/conf.d/opcache-cli.ini \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -34,7 +35,10 @@ RUN composer dump-autoload --optimize \
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
+# Let `artisan serve` handle several requests at once; with one worker the SPA's
+# parallel API calls queue behind each other and pages hang on "Loading…".
+ENV PHP_CLI_SERVER_WORKERS=4
 EXPOSE 8000
 
-# Run migrations then serve (one process for simple single deploy)
-CMD ["bash", "-lc", "php artisan migrate --force && php artisan db:seed --force && php artisan config:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Run migrations, cache config/routes (env vars are read here at startup), then serve
+CMD ["bash", "-lc", "php artisan migrate --force && php artisan db:seed --force && php artisan config:cache && php artisan route:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]

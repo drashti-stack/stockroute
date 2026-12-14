@@ -16,16 +16,26 @@ export default function Delivery({ notify }) {
   const [form, setForm] = useState({ shop_id: '', warehouse_pickup_id: '', delivery_date: todayStr(), cash_amount: '', online_amount: '' })
   const [qty, setQty] = useState({})
 
+  const PATHS = ['/products', '/shops', '/pickups?today=1', '/deliveries?today=1']
+  const apply = ([p, s, pk, l]) => {
+    setProducts(p)
+    setShops(s.filter((x) => x.is_active))
+    setPickups(pk.data || [])
+    setList(l.data || [])
+    setForm((f) => ({ ...f, warehouse_pickup_id: f.warehouse_pickup_id || pk.data?.[0]?.id || '' }))
+  }
+  const cachedAll = () => {
+    const all = PATHS.map((p) => api.peek(p))
+    return all.every(Boolean) ? all : null
+  }
+
   const load = async (initial = false) => {
-    if (initial) setLoading(true)
+    const cached = initial ? cachedAll() : null
+    if (cached) { apply(cached); setLoading(false) }
+    else if (initial) setLoading(true)
     else setListLoading(true)
     try {
-      const [p, s, pk, l] = await Promise.all([api.get('/products'), api.get('/shops'), api.get('/pickups?today=1'), api.get('/deliveries?today=1')])
-      setProducts(p)
-      setShops(s.filter((x) => x.is_active))
-      setPickups(pk.data || [])
-      setList(l.data || [])
-      setForm((f) => ({ ...f, warehouse_pickup_id: f.warehouse_pickup_id || pk.data?.[0]?.id || '' }))
+      apply(await Promise.all(PATHS.map((p) => api.get(p))))
     } catch (e) {
       notify(e.message, 'error')
     } finally {

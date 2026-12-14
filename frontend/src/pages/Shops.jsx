@@ -6,9 +6,9 @@ import { Store, Plus, Search, Pencil, Trash2, Loader2 } from 'lucide-react'
 const blank = { name: '', area: '' }
 
 export default function Shops({ notify }) {
-  const [list, setList] = useState([])
+  const [list, setList] = useState(() => api.peek('/shops') ?? [])
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !api.peek('/shops'))
   const [open, setOpen] = useState(false)
   const [edit, setEdit] = useState(null)
   const [form, setForm] = useState(blank)
@@ -29,7 +29,7 @@ export default function Shops({ notify }) {
   }
 
   useEffect(() => {
-    const t = setTimeout(() => load(list.length === 0), 200)
+    const t = setTimeout(() => load(list.length === 0 && !api.peek('/shops')), search ? 200 : 0)
     return () => clearTimeout(t)
   }, [search])
 

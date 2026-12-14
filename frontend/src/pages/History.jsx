@@ -6,12 +6,15 @@ import { Truck, Store, Route } from 'lucide-react'
 export default function History({ notify }) {
   const [kind, setKind] = useState('pickups')
   const [date, setDate] = useState('')
-  const [list, setList] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [list, setList] = useState(() => api.peek('/pickups?per_page=50')?.data ?? [])
+  const [loading, setLoading] = useState(() => !api.peek('/pickups?per_page=50'))
 
   useEffect(() => {
-    setLoading(true)
-    api.get(`/${kind}?per_page=50${date ? `&date=${date}` : ''}`)
+    const url = `/${kind}?per_page=50${date ? `&date=${date}` : ''}`
+    const cached = api.peek(url)
+    setList(cached?.data ?? [])
+    setLoading(!cached)
+    api.get(url)
       .then((r) => setList(r.data || []))
       .catch((e) => notify(e.message, 'error'))
       .finally(() => setLoading(false))

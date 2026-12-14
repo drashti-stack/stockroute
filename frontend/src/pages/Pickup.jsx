@@ -16,16 +16,26 @@ export default function Pickup({ notify }) {
   const [form, setForm] = useState({ truck_id: '', driver_id: '', pickup_date: todayStr(), notes: '' })
   const [qty, setQty] = useState({})
 
+  const PATHS = ['/products', '/trucks', '/drivers', '/pickups?today=1']
+  const apply = ([p, t, dr, l]) => {
+    setProducts(p)
+    setTrucks(t.filter((x) => x.is_active))
+    setDrivers(dr.filter((x) => x.is_active))
+    setList(l.data || [])
+    setForm((f) => ({ ...f, truck_id: f.truck_id || t[0]?.id || '', driver_id: f.driver_id || dr[0]?.id || '' }))
+  }
+  const cachedAll = () => {
+    const all = PATHS.map((p) => api.peek(p))
+    return all.every(Boolean) ? all : null
+  }
+
   const load = async (initial = false) => {
-    if (initial) setLoading(true)
+    const cached = initial ? cachedAll() : null
+    if (cached) { apply(cached); setLoading(false) }
+    else if (initial) setLoading(true)
     else setListLoading(true)
     try {
-      const [p, t, dr, l] = await Promise.all([api.get('/products'), api.get('/trucks'), api.get('/drivers'), api.get('/pickups?today=1')])
-      setProducts(p)
-      setTrucks(t.filter((x) => x.is_active))
-      setDrivers(dr.filter((x) => x.is_active))
-      setList(l.data || [])
-      setForm((f) => ({ ...f, truck_id: f.truck_id || t[0]?.id || '', driver_id: f.driver_id || dr[0]?.id || '' }))
+      apply(await Promise.all(PATHS.map((p) => api.get(p))))
     } catch (e) {
       notify(e.message, 'error')
     } finally {

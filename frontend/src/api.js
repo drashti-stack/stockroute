@@ -16,6 +16,7 @@ export function setAuth(token, user) {
 }
 
 export function clearAuth() {
+  clearCache()
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)
 }
@@ -59,11 +60,35 @@ async function req(path, options = {}) {
   return data
 }
 
+// In-memory cache of GET responses so a page you have already opened shows its
+// last data instantly while a fresh copy loads in the background.
+const cache = new Map()
+const inflight = new Map()
+
+export function clearCache() {
+  cache.clear()
+  inflight.clear()
+}
+
+function cachedGet(path) {
+  // Share one request when several pages/components ask for the same path at once
+  if (inflight.has(path)) return inflight.get(path)
+  const p = req(path)
+    .then((data) => { cache.set(path, data); return data })
+    .finally(() => inflight.delete(path))
+  inflight.set(path, p)
+  return p
+}
+
+// Any write can change what other pages show, so drop cached reads after it
+const write = (p, options) => req(p, options).finally(clearCache)
+
 export const api = {
-  get: (p) => req(p),
-  post: (p, body) => req(p, { method: 'POST', body: JSON.stringify(body) }),
-  put: (p, body) => req(p, { method: 'PUT', body: JSON.stringify(body) }),
-  del: (p) => req(p, { method: 'DELETE' }),
+  get: cachedGet,
+  peek: (p) => cache.get(p),
+  post: (p, body) => write(p, { method: 'POST', body: JSON.stringify(body) }),
+  put: (p, body) => write(p, { method: 'PUT', body: JSON.stringify(body) }),
+  del: (p) => write(p, { method: 'DELETE' }),
 }
 
 export const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN')

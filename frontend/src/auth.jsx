@@ -6,7 +6,9 @@ const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(getStoredUser())
-  const [booting, setBooting] = useState(!!getToken())
+  // With a saved user, open the app straight away and re-check the token in the
+  // background; only block when we have a token but no saved user.
+  const [booting, setBooting] = useState(!!getToken() && !getStoredUser())
 
   useEffect(() => {
     const onLogout = () => setUser(null)
